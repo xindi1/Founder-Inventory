@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1f6f8b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Founder Inventory" />
+  <title>Founder Inventory</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="safe-top-shield" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Founder Asset Registry</p>
+        <h1>Founder Inventory</h1>
+        <p class="subhead">A low-friction portfolio map for what exists, what is active, and what deserves attention next.</p>
+      </div>
+      <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme">☼</button>
+    </header>
+
+    <main>
+      <section class="panel today-panel">
+        <div class="today-top">
+          <div>
+            <p class="section-kicker">Portfolio</p>
+            <h2 id="snapshotLabel">—</h2>
+            <p id="localLabel" class="muted">Local device storage</p>
+          </div>
+          <div class="battery-ring" aria-label="Action coverage">
+            <strong id="actionCoverage">0%</strong>
+            <span>actioned</span>
+          </div>
+        </div>
+
+        <div class="metric-grid">
+          <article class="metric-card">
+            <span>Total</span>
+            <strong id="totalAssets">0</strong>
+          </article>
+          <article class="metric-card">
+            <span>Active</span>
+            <strong id="activeAssets">0</strong>
+          </article>
+          <article class="metric-card">
+            <span>Dormant</span>
+            <strong id="dormantAssets">0</strong>
+          </article>
+          <article class="metric-card">
+            <span>High Potential</span>
+            <strong id="highAssets">0</strong>
+          </article>
+        </div>
+
+        <div class="threshold-line">
+          <div class="threshold-copy">
+            <strong id="inventoryStatus">Empty</strong>
+            <span id="inventoryNote">Start by adding the assets you can remember.</span>
+          </div>
+          <div class="meter-track"><div id="coverageBar" class="meter-fill"></div></div>
+        </div>
+      </section>
+
+      <section class="panel focus-panel">
+        <div class="section-heading">
+          <h2>Today’s Focus Asset</h2>
+          <p>Inventory becomes behavioral when one asset gets attention.</p>
+        </div>
+        <div id="focusCard" class="focus-card empty">No focus asset selected.</div>
+      </section>
+
+      <section class="panel quick-panel">
+        <div class="section-heading">
+          <h2>Quick Add</h2>
+          <p>Add the asset. Do not over-categorize.</p>
+        </div>
+
+        <form id="assetForm" class="entry-form">
+          <input type="hidden" id="assetId" />
+
+          <label class="field">
+            <span>Asset</span>
+            <input id="assetName" type="text" placeholder="Communication Meter, Helio Clock, Need Log..." required />
+          </label>
+
+          <div class="form-grid">
+            <label class="field">
+              <span>Type</span>
+              <select id="assetType">
+                <option>Meter</option>
+                <option>Journal</option>
+                <option>Utility</option>
+                <option>Trading</option>
+                <option>AI / Agent</option>
+                <option>System</option>
+                <option>Other</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Status</span>
+              <select id="assetStatus">
+                <option>Idea</option>
+                <option>Prototype</option>
+                <option>Working</option>
+                <option>Deployed</option>
+                <option>Commercialized</option>
+                <option>Retired</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Attention</span>
+              <select id="assetAttention">
+                <option>Active</option>
+                <option>Dormant</option>
+                <option>Paused</option>
+                <option>Focus</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Potential</span>
+              <select id="assetPotential">
+                <option>Unknown</option>
+                <option>Low</option>
+                <option>Medium</option>
+                <option>High</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Next Action</span>
+            <input id="nextAction" type="text" placeholder="One concrete next action" />
+          </label>
+
+          <details class="optional-details">
+            <summary>Optional details</summary>
+            <div class="form-grid">
+              <label class="field">
+                <span>URL</span>
+                <input id="assetUrl" type="url" placeholder="https://..." />
+              </label>
+              <label class="field">
+                <span>Customer</span>
+                <input id="customer" type="text" placeholder="Founders, therapists, traders..." />
+              </label>
+            </div>
+            <label class="field">
+              <span>Notes</span>
+              <input id="notes" type="text" maxlength="220" placeholder="Short note only if useful." />
+            </label>
+          </details>
+
+          <div class="actions">
+            <button class="primary-btn" type="submit">Save</button>
+            <button id="resetBtn" class="secondary-btn" type="button">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <h2>Portfolio Meters</h2>
+          <p>Where the asset portfolio stands right now.</p>
+        </div>
+        <div id="portfolioMeters" class="bar-list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading row-heading">
+          <div>
+            <h2>Asset Stream</h2>
+            <p id="assetCountLabel">0 assets</p>
+          </div>
+          <select id="assetFilter" aria-label="Filter assets">
+            <option value="all">All</option>
+            <option value="focus">Focus</option>
+            <option value="active">Active</option>
+            <option value="no-next">No next action</option>
+            <option value="high">High potential</option>
+            <option value="dormant">Dormant</option>
+          </select>
+        </div>
+        <div id="assetsList" class="entries-list"></div>
+      </section>
+
+      <section class="panel data-panel">
+        <div class="section-heading">
+          <h2>Data</h2>
+          <p>Private, local, portable.</p>
+        </div>
+        <div class="actions wrap">
+          <button id="exportBtn" class="secondary-btn" type="button">Export JSON</button>
+          <label class="secondary-btn import-label">
+            Import JSON
+            <input id="importFile" type="file" accept="application/json,.json" hidden />
+          </label>
+          <button id="clearAllBtn" class="danger-btn" type="button">Clear All</button>
+        </div>
+        <p id="lastExportLabel" class="muted small-note">Last export: never</p>
+      </section>
+    </main>
+  </div>
+
+  <template id="assetTemplate">
+    <article class="entry-card">
+      <div class="entry-main">
+        <div>
+          <p class="entry-title"></p>
+          <p class="entry-meta"></p>
+          <p class="entry-note"></p>
+        </div>
+        <div class="score-pill"></div>
+      </div>
+      <div class="entry-actions">
+        <button class="ghost-btn focus-asset" type="button">Focus</button>
+        <button class="ghost-btn touch-asset" type="button">Touch</button>
+        <button class="ghost-btn edit-asset" type="button">Edit</button>
+        <button class="danger-text delete-asset" type="button">Delete</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
